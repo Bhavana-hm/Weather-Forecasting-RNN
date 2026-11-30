@@ -1,0 +1,40 @@
+WEATHER FORECASTING USING RECURRENT NEURAL NETWORKS
+FINAL EXPERIMENTAL RESULTS
+
+Task:
+Forecast air temperature (T (degC)) one hour ahead using the previous
+24 hours of weather observations (144 nominal 10-minute time steps).
+
+Dataset:
+Jena Climate Dataset, 2009-2016.
+The project uses 14 numerical weather features.
+Chronological split: 70% training, 15% validation, 15% testing.
+StandardScaler was fitted on training data only.
+
+Test sequence shape: (62934, 144, 14)
+Number of test predictions: 62934
+
+MODEL METRICS
+SimpleRNN    MAE=0.6286 °C | RMSE=0.8479 °C | R2=0.9881
+LSTM         MAE=0.7004 °C | RMSE=0.9100 °C | R2=0.9863
+GRU          MAE=0.6591 °C | RMSE=0.8842 °C | R2=0.9871
+Persistence  MAE=0.6796 °C | RMSE=0.9635 °C | R2=0.9847
+
+Best MAE: SimpleRNN (0.6286 °C)
+Best RMSE: SimpleRNN (0.8479 °C)
+Best R2: SimpleRNN (0.9881)
+
+INTERPRETATION
+Lower MAE and RMSE indicate smaller prediction errors. Higher R2 indicates
+that the model explains more variation in the target temperature.
+The measured results show that SimpleRNN has the lowest MAE on this test set.
+
+LIMITATIONS AND REPORTING NOTES
+- The source timestamps contain a small number of irregular intervals;
+  the preprocessing preserves the original row order and treats the data
+  as nominally sampled every 10 minutes.
+- The reported test metrics use the saved chronological test sequences.
+- A separate comparison of 36-, 72-, and 144-step input windows has not
+  been run by this script. Do not claim sequence-length experiment results
+  unless those models are separately trained and evaluated.
+- These results apply to this dataset split and experiment configuration.

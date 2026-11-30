@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log
+.DS_Store
+jena_climate_2009_2016.csv
+jena_climate_2009_2016.csv.zip
+Weather_Forecasting_RNN.zip
+Weather_Forecasting_RNN_Final.zip
